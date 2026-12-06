@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <!-- Subtle Blueprint / Formula Background Layer -->
@@ -332,26 +332,26 @@
           <span class="section-kicker">5 DAYS A WEEK (MON – FRI) • BOARD EXAMS 2027</span>
           <h2 class="section-title">Choose Your Plan: Individual or Whole Combo</h2>
           <p class="section-desc">
-            One dedicated 5-days-a-week live batch. Join a single subject for <strong>₹799</strong> or unlock all 4 subjects together in the complete combo for <strong>₹1,999</strong>.
+            One dedicated 5-days-a-week live batch. Take 1 or 2 subjects at <strong>₹799/subject</strong> (auto-upgrades to the <strong>₹1,999 Whole 4-Subject Combo</strong> if your total exceeds ₹1,999).
           </p>
         </div>
 
         <div class="plans-grid">
           <article class="batch-card plan-card">
             <div class="batch-top">
-              <span class="batch-tag">Pick Any 1 Subject</span>
-              <h3>Individual Subject</h3>
+              <span class="batch-tag">Pick 1 or 2 Subjects</span>
+              <h3>Individual Subject(s)</h3>
               <div class="price-row">
                 <span class="price-main">₹799</span>
-                <span class="price-sub">/ single subject</span>
+                <span class="price-sub">/ per subject</span>
               </div>
-              <p class="batch-time">Choose Physics, Chemistry, Maths, or Biology</p>
+              <p class="batch-time">1 subject = ₹799 • 2 subjects = ₹1,598 (3+ auto-upgrades to ₹1,999 Combo)</p>
             </div>
             <ul class="batch-features">
-              <li>✓ Full Class 10 syllabus for your chosen 1 subject</li>
+              <li>✓ Pick any 1 or 2 from Physics, Chemistry, Maths, or Biology</li>
               <li>✓ 5 Days a Week (Mon – Fri) • 100% Live &amp; Interactive</li>
               <li>✓ Answer-writing, step-marking &amp; weekly board tests</li>
-              <li>✓ Handwritten notes &amp; formula sheets included</li>
+              <li>✓ Auto-upgrades to All-4 Combo (₹1,999) if total exceeds ₹1,999</li>
             </ul>
             <div class="batch-footer">
               <span class="seats-left">🔥 Limited Batch Size</span>
@@ -360,7 +360,7 @@
                 class="btn btn-outline btn-lg btn-block select-plan-btn"
                 data-plan="individual"
               >
-                Choose Individual Subject (₹799) →
+                Pick Individual Subject(s) (₹799) →
               </button>
             </div>
           </article>
@@ -480,8 +480,8 @@
                   <label class="plan-option-pill">
                     <input type="radio" name="planType" value="individual" />
                     <span class="plan-option-box">
-                      <strong>Individual Subject</strong>
-                      <small>₹799 • Any 1 Subject</small>
+                      <strong>Pick 1 or 2 Subjects</strong>
+                      <small>₹799 each (2 = ₹1,598)</small>
                     </span>
                   </label>
                 </div>
@@ -495,28 +495,35 @@
                   <span class="included-pill">✓ Maths</span>
                   <span class="included-pill">✓ Biology</span>
                 </div>
+                <p class="auto-upgrade-notice" id="autoUpgradeNotice" hidden></p>
               </div>
 
               <div class="form-group" id="individualSubjectBox" hidden>
-                <span class="field-label">Choose Your 1 Subject (₹799)</span>
-                <div class="checkbox-grid" role="radiogroup" aria-label="Individual Subject">
+                <div class="subject-mode-row">
+                  <span class="field-label">Choose 1 or 2 Subjects (₹799 each)</span>
+                  <span class="price-chip" id="livePriceChip">Total: ₹799</span>
+                </div>
+                <div class="checkbox-grid" id="customSubjectCheckboxes">
                   <label class="check-pill">
-                    <input type="radio" name="singleSubject" value="Physics" checked />
+                    <input type="checkbox" name="customSubjects" value="Physics" checked />
                     <span>Physics</span>
                   </label>
                   <label class="check-pill">
-                    <input type="radio" name="singleSubject" value="Chemistry" />
+                    <input type="checkbox" name="customSubjects" value="Chemistry" />
                     <span>Chemistry</span>
                   </label>
                   <label class="check-pill">
-                    <input type="radio" name="singleSubject" value="Maths" />
+                    <input type="checkbox" name="customSubjects" value="Maths" />
                     <span>Maths</span>
                   </label>
                   <label class="check-pill">
-                    <input type="radio" name="singleSubject" value="Biology" />
+                    <input type="checkbox" name="customSubjects" value="Biology" />
                     <span>Biology</span>
                   </label>
                 </div>
+                <p class="subject-selection-note" id="customSubjectHint">
+                  Select up to 2 subjects (₹799 or ₹1,598). Picking a 3rd exceeds ₹1,999 and auto-upgrades to the All-4 Combo (₹1,999)!
+                </p>
               </div>
 
               <div class="form-group">
@@ -642,6 +649,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

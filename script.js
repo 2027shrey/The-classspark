@@ -302,33 +302,65 @@ function initLiveFeatureSwitcher() {
   renderFeature('answer-writing');
 }
 
+const SUBJECT_PRICE = 799;
+const COMBO_PRICE = 1999;
+
+function formatINR(amount) {
+  return `₹${amount.toLocaleString('en-IN')}`;
+}
+
+function getCustomSubjects() {
+  return Array.from(
+    document.querySelectorAll('#customSubjectCheckboxes input[name="customSubjects"]:checked')
+  ).map((cb) => cb.value);
+}
+
 function getSelectedPlanDetails() {
   const planInput = document.querySelector('input[name="planType"]:checked');
   const plan = planInput ? planInput.value : 'combo';
-  const singleInput = document.querySelector('input[name="singleSubject"]:checked');
-  const singleSubject = singleInput ? singleInput.value : 'Physics';
 
   if (plan === 'individual') {
+    const chosen = getCustomSubjects();
+    const total = chosen.length * SUBJECT_PRICE;
+    if (total > COMBO_PRICE) {
+      return {
+        plan: 'combo',
+        planLabel: 'Whole 4-Subject Combo',
+        price: formatINR(COMBO_PRICE),
+        subjectsText: 'All 4 Subjects (Physics, Chemistry, Maths, Biology)',
+        selectedCount: 4
+      };
+    }
+
+    const labelSubjects = chosen.join(' & ');
     return {
       plan: 'individual',
-      planLabel: `Individual Subject — ${singleSubject}`,
-      price: '₹799',
-      subjectsText: `${singleSubject} (Single Subject)`
+      planLabel:
+        chosen.length === 1
+          ? `Individual Subject — ${chosen[0]}`
+          : `${chosen.length} Subjects — ${chosen.join(', ')}`,
+      price: formatINR(total),
+      subjectsText: chosen.length > 0 ? chosen.join(', ') : '',
+      buttonSubjectText: chosen.length > 0 ? labelSubjects : 'Select Subject',
+      selectedCount: chosen.length
     };
   }
 
   return {
     plan: 'combo',
     planLabel: 'Whole 4-Subject Combo',
-    price: '₹1,999',
-    subjectsText: 'All 4 Subjects (Physics, Chemistry, Maths, Biology)'
+    price: formatINR(COMBO_PRICE),
+    subjectsText: 'All 4 Subjects (Physics, Chemistry, Maths, Biology)',
+    selectedCount: 4
   };
 }
 
-function syncPlanUI() {
+function syncPlanUI(autoUpgradeFromCount) {
   const comboBox = document.getElementById('comboSubjectsBox');
   const individualBox = document.getElementById('individualSubjectBox');
   const submitBtn = document.getElementById('enrollSubmitBtn');
+  const priceChip = document.getElementById('livePriceChip');
+  const autoNotice = document.getElementById('autoUpgradeNotice');
   const details = getSelectedPlanDetails();
 
   if (comboBox && individualBox) {
@@ -337,11 +369,30 @@ function syncPlanUI() {
     individualBox.hidden = !isIndividual;
   }
 
+  if (autoNotice) {
+    if (autoUpgradeFromCount && autoUpgradeFromCount * SUBJECT_PRICE > COMBO_PRICE) {
+      autoNotice.textContent = `⚡ ${autoUpgradeFromCount} subjects would cost ${formatINR(
+        autoUpgradeFromCount * SUBJECT_PRICE
+      )} (> ₹1,999), so we automatically switched you to the Whole 4-Subject Combo for ₹1,999!`;
+      autoNotice.hidden = false;
+    } else if (details.plan === 'individual') {
+      autoNotice.hidden = true;
+    }
+  }
+
+  if (priceChip) {
+    priceChip.textContent = `Total: ${details.price}`;
+  }
+
   if (submitBtn) {
-    submitBtn.textContent =
-      details.plan === 'individual'
-        ? `Continue to WhatsApp — ${details.subjectsText.replace(' (Single Subject)', '')} (${details.price}) →`
-        : `Continue to WhatsApp — Whole Combo (${details.price}) →`;
+    if (details.plan === 'individual') {
+      submitBtn.textContent =
+        details.selectedCount > 0
+          ? `Continue to WhatsApp — ${details.buttonSubjectText} (${details.price}) →`
+          : 'Select at least 1 subject →';
+    } else {
+      submitBtn.textContent = `Continue to WhatsApp — Whole Combo (${details.price}) →`;
+    }
   }
 }
 
@@ -350,10 +401,15 @@ function applyPlanSelection(plan, subjectName, shouldScroll) {
   const successBox = document.getElementById('formSuccess');
   const enrollSection = document.getElementById('enroll');
   const planRadio = document.querySelector(`input[name="planType"][value="${plan}"]`);
+  const autoNotice = document.getElementById('autoUpgradeNotice');
 
   if (form && successBox) {
     form.hidden = false;
     successBox.hidden = true;
+  }
+
+  if (autoNotice) {
+    autoNotice.hidden = true;
   }
 
   if (planRadio) {
@@ -361,8 +417,10 @@ function applyPlanSelection(plan, subjectName, shouldScroll) {
   }
 
   if (subjectName) {
-    const subjectRadio = document.querySelector(`input[name="singleSubject"][value="${subjectName}"]`);
-    if (subjectRadio) subjectRadio.checked = true;
+    const checkboxes = document.querySelectorAll('#customSubjectCheckboxes input[name="customSubjects"]');
+    checkboxes.forEach((cb) => {
+      cb.checked = cb.value === subjectName;
+    });
   }
 
   syncPlanUI();
@@ -378,11 +436,40 @@ function applyPlanSelection(plan, subjectName, shouldScroll) {
 
 function initPlanSelection() {
   const planRadios = document.querySelectorAll('input[name="planType"]');
-  const subjectRadios = document.querySelectorAll('input[name="singleSubject"]');
+  const subjectCheckboxes = Array.from(
+    document.querySelectorAll('#customSubjectCheckboxes input[name="customSubjects"]')
+  );
   const cardButtons = document.querySelectorAll('.select-plan-btn');
 
-  planRadios.forEach((radio) => radio.addEventListener('change', syncPlanUI));
-  subjectRadios.forEach((radio) => radio.addEventListener('change', syncPlanUI));
+  planRadios.forEach((radio) => {
+    radio.addEventListener('change', () => {
+      const autoNotice = document.getElementById('autoUpgradeNotice');
+      if (autoNotice) autoNotice.hidden = true;
+
+      if (radio.value === 'individual' && getCustomSubjects().length === 0) {
+        if (subjectCheckboxes[0]) subjectCheckboxes[0].checked = true;
+      }
+      syncPlanUI();
+    });
+  });
+
+  subjectCheckboxes.forEach((cb) => {
+    cb.addEventListener('change', () => {
+      const chosen = getCustomSubjects();
+      const rawTotal = chosen.length * SUBJECT_PRICE;
+
+      if (rawTotal > COMBO_PRICE) {
+        // Restore the just-checked box off so if user switches back to 1-2 subjects they stay at 2
+        cb.checked = false;
+        const comboRadio = document.querySelector('input[name="planType"][value="combo"]');
+        if (comboRadio) comboRadio.checked = true;
+        syncPlanUI(chosen.length);
+        return;
+      }
+
+      syncPlanUI();
+    });
+  });
 
   cardButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -424,6 +511,12 @@ function initEnrollForm() {
     }
 
     const details = getSelectedPlanDetails();
+    if (details.plan === 'individual' && details.selectedCount === 0) {
+      errorBox.textContent = 'Please select at least 1 subject (or switch to Whole Combo).';
+      errorBox.hidden = false;
+      return;
+    }
+
     const batchInfo = '5 Days a Week (Mon–Fri)';
     const waUrl = buildWhatsAppUrl(
       `Hi The ClassSpark! I'd like to enroll / book a Free Demo.\n` +
