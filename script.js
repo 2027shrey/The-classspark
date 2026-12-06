@@ -517,7 +517,7 @@ function initEnrollForm() {
       return;
     }
 
-    const batchInfo = '5 Days a Week (Mon–Fri)';
+    const batchInfo = '45-Day Crash Course • Starts 21 December (5 Days/Week, Mon–Fri)';
     const waUrl = buildWhatsAppUrl(
       `Hi The ClassSpark! I'd like to enroll / book a Free Demo.\n` +
         `• Student: ${name}\n` +
