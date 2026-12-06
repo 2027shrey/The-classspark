@@ -409,7 +409,7 @@ function initEnrollForm() {
 
     const name = document.getElementById('studentName').value.trim();
     const phoneRaw = document.getElementById('phoneInput').value.replace(/\D/g, '');
-    const board = document.getElementById('boardSelect').value;
+    const board = 'CBSE Class 10';
 
     if (name.length < 2) {
       errorBox.textContent = 'Please enter the student’s name.';
