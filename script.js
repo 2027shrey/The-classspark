@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initSubjectTabs();
   initLiveFeatureSwitcher();
-  initBatchSelection();
+  initPlanSelection();
   initEnrollForm();
   initFaqAccordion();
 });
@@ -197,7 +197,8 @@ function initSubjectTabs() {
 
   const renderSubject = (key) => {
     const data = SUBJECT_DATA[key];
-    if (!data) return;
+    const subjectLabel = SUBJECT_NAMES[key];
+    if (!data || !subjectLabel) return;
 
     panel.innerHTML = `
       <div class="subject-panel-grid">
@@ -211,8 +212,12 @@ function initSubjectTabs() {
             ${data.chapters.map((ch) => `<li>${ch}</li>`).join('')}
           </ul>
           <div class="subject-panel-actions">
-            <a href="#enroll" class="btn btn-primary btn-sm">Enroll in Full 4-Subject Course →</a>
-            <a href="#batches" class="btn btn-outline btn-sm">View 5-Day Batch Details</a>
+            <button type="button" class="btn btn-outline btn-sm" id="subjectSingleBtn">
+              Enroll in ${subjectLabel} (₹799) →
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="subjectComboBtn">
+              Whole 4-Subject Combo (₹1,999)
+            </button>
           </div>
         </div>
         <aside class="mentor-tip-box">
@@ -226,6 +231,20 @@ function initSubjectTabs() {
         </aside>
       </div>
     `;
+
+    const singleBtn = document.getElementById('subjectSingleBtn');
+    const comboBtn = document.getElementById('subjectComboBtn');
+
+    if (singleBtn) {
+      singleBtn.addEventListener('click', () => {
+        applyPlanSelection('individual', subjectLabel, true);
+      });
+    }
+    if (comboBtn) {
+      comboBtn.addEventListener('click', () => {
+        applyPlanSelection('combo', null, true);
+      });
+    }
   };
 
   tabs.forEach((tab) => {
@@ -283,27 +302,96 @@ function initLiveFeatureSwitcher() {
   renderFeature('answer-writing');
 }
 
-function initBatchSelection() {
-  const buttons = document.querySelectorAll('.select-batch-btn');
-  const enrollSection = document.getElementById('enroll');
+function getSelectedPlanDetails() {
+  const planInput = document.querySelector('input[name="planType"]:checked');
+  const plan = planInput ? planInput.value : 'combo';
+  const singleInput = document.querySelector('input[name="singleSubject"]:checked');
+  const singleSubject = singleInput ? singleInput.value : 'Physics';
+
+  if (plan === 'individual') {
+    return {
+      plan: 'individual',
+      planLabel: `Individual Subject — ${singleSubject}`,
+      price: '₹799',
+      subjectsText: `${singleSubject} (Single Subject)`
+    };
+  }
+
+  return {
+    plan: 'combo',
+    planLabel: 'Whole 4-Subject Combo',
+    price: '₹1,999',
+    subjectsText: 'All 4 Subjects (Physics, Chemistry, Maths, Biology)'
+  };
+}
+
+function syncPlanUI() {
+  const comboBox = document.getElementById('comboSubjectsBox');
+  const individualBox = document.getElementById('individualSubjectBox');
+  const submitBtn = document.getElementById('enrollSubmitBtn');
+  const details = getSelectedPlanDetails();
+
+  if (comboBox && individualBox) {
+    const isIndividual = details.plan === 'individual';
+    comboBox.hidden = isIndividual;
+    individualBox.hidden = !isIndividual;
+  }
+
+  if (submitBtn) {
+    submitBtn.textContent =
+      details.plan === 'individual'
+        ? `Continue to WhatsApp — ${details.subjectsText.replace(' (Single Subject)', '')} (${details.price}) →`
+        : `Continue to WhatsApp — Whole Combo (${details.price}) →`;
+  }
+}
+
+function applyPlanSelection(plan, subjectName, shouldScroll) {
   const form = document.getElementById('enrollForm');
   const successBox = document.getElementById('formSuccess');
-  if (!buttons.length || !enrollSection) return;
+  const enrollSection = document.getElementById('enroll');
+  const planRadio = document.querySelector(`input[name="planType"][value="${plan}"]`);
 
-  buttons.forEach((btn) => {
+  if (form && successBox) {
+    form.hidden = false;
+    successBox.hidden = true;
+  }
+
+  if (planRadio) {
+    planRadio.checked = true;
+  }
+
+  if (subjectName) {
+    const subjectRadio = document.querySelector(`input[name="singleSubject"][value="${subjectName}"]`);
+    if (subjectRadio) subjectRadio.checked = true;
+  }
+
+  syncPlanUI();
+
+  if (shouldScroll && enrollSection) {
+    enrollSection.scrollIntoView({ behavior: 'smooth' });
+    const nameInput = document.getElementById('studentName');
+    if (nameInput) {
+      setTimeout(() => nameInput.focus(), 450);
+    }
+  }
+}
+
+function initPlanSelection() {
+  const planRadios = document.querySelectorAll('input[name="planType"]');
+  const subjectRadios = document.querySelectorAll('input[name="singleSubject"]');
+  const cardButtons = document.querySelectorAll('.select-plan-btn');
+
+  planRadios.forEach((radio) => radio.addEventListener('change', syncPlanUI));
+  subjectRadios.forEach((radio) => radio.addEventListener('change', syncPlanUI));
+
+  cardButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (form && successBox) {
-        form.hidden = false;
-        successBox.hidden = true;
-      }
-
-      enrollSection.scrollIntoView({ behavior: 'smooth' });
-      const nameInput = document.getElementById('studentName');
-      if (nameInput) {
-        setTimeout(() => nameInput.focus(), 450);
-      }
+      const chosenPlan = btn.dataset.plan === 'individual' ? 'individual' : 'combo';
+      applyPlanSelection(chosenPlan, null, true);
     });
   });
+
+  syncPlanUI();
 }
 
 function initEnrollForm() {
@@ -335,18 +423,19 @@ function initEnrollForm() {
       return;
     }
 
+    const details = getSelectedPlanDetails();
     const batchInfo = '5 Days a Week (Mon–Fri)';
-    const allSubjects = 'All 4 Subjects (Physics, Chemistry, Maths, Biology)';
     const waUrl = buildWhatsAppUrl(
-      `Hi The ClassSpark! I'd like to book a Free Demo Class.\n` +
+      `Hi The ClassSpark! I'd like to enroll / book a Free Demo.\n` +
         `• Student: ${name}\n` +
         `• Phone: ${phoneRaw}\n` +
         `• Board: ${board}\n` +
-        `• Batch: ${batchInfo}\n` +
-        `• Course: ${allSubjects}`
+        `• Plan: ${details.planLabel} (${details.price})\n` +
+        `• Subjects: ${details.subjectsText}\n` +
+        `• Schedule: ${batchInfo}`
     );
 
-    summaryEl.textContent = `Thanks, ${name}! Your request for ${board} (${batchInfo} — ${allSubjects}) is ready. If WhatsApp didn’t open automatically, tap the button below.`;
+    summaryEl.textContent = `Thanks, ${name}! Your request for ${board} — ${details.planLabel} (${details.price}) is ready. If WhatsApp didn’t open automatically, tap the button below.`;
     whatsappBtn.href = waUrl;
 
     form.hidden = true;
@@ -359,6 +448,7 @@ function initEnrollForm() {
     resetBtn.addEventListener('click', () => {
       form.hidden = false;
       successBox.hidden = true;
+      syncPlanUI();
     });
   }
 }

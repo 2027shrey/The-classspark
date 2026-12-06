@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Subtle Blueprint / Formula Background Layer -->
@@ -44,7 +44,7 @@
         <a href="#subjects">Subjects</a>
         <a href="#why-btech">Why B.Tech Tutors</a>
         <a href="#live-classroom">Live Experience</a>
-        <a href="#batches">Batch 2027</a>
+        <a href="#batches">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -115,8 +115,8 @@
 
           <div class="hero-stats">
             <div class="stat-item">
-              <span class="stat-value">All 4 Subjects</span>
-              <span class="stat-label">Physics • Chem • Maths • Bio</span>
+              <span class="stat-value">₹799 / ₹1,999</span>
+              <span class="stat-label">Single Subject or 4-Subject Combo</span>
             </div>
             <div class="stat-divider" aria-hidden="true"></div>
             <div class="stat-item">
@@ -325,47 +325,74 @@
       </div>
     </section>
 
-    <!-- Single Unified Batch 2027 -->
+    <!-- Pricing & Unified 5-Day Batch 2027 -->
     <section class="section section-alt" id="batches">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">ONE FOCUSED BATCH • BOARD EXAMS 2027</span>
-          <h2 class="section-title">Class 10 Board Mastery Batch</h2>
+          <span class="section-kicker">5 DAYS A WEEK (MON – FRI) • BOARD EXAMS 2027</span>
+          <h2 class="section-title">Choose Your Plan: Individual or Whole Combo</h2>
           <p class="section-desc">
-            No confusing split batches—everyone learns together in one dedicated batch, <strong>5 days a week</strong>, covering all 4 subjects with personal attention.
+            One dedicated 5-days-a-week live batch. Join a single subject for <strong>₹799</strong> or unlock all 4 subjects together in the complete combo for <strong>₹1,999</strong>.
           </p>
         </div>
 
-        <div class="single-batch-wrap">
-          <article class="batch-card batch-popular single-batch-card">
-            <div class="popular-ribbon">Class 10 Special • Board Exams 2027</div>
-            <div class="single-batch-grid">
-              <div>
-                <span class="batch-tag tag-gold">5 Days a Week • Mon – Fri</span>
-                <h3>Complete 4-Subject Live Batch</h3>
-                <p class="batch-time">100% Online, Live &amp; Interactive • Limited Seats Only</p>
-                <ul class="batch-features">
-                  <li>✓ All 4 Core Subjects: Physics, Chemistry, Maths &amp; Biology</li>
-                  <li>✓ Live interactive classes 5 days a week by B.Tech tutors</li>
-                  <li>✓ Dedicated Answer-Writing, Step-Marking &amp; Time Management</li>
-                  <li>✓ Weekly Board 2027 Practice Tests, NCERT &amp; PYQ Drills</li>
-                  <li>✓ Handwritten Notes &amp; Formula Sheets Included</li>
-                </ul>
+        <div class="plans-grid">
+          <article class="batch-card plan-card">
+            <div class="batch-top">
+              <span class="batch-tag">Pick Any 1 Subject</span>
+              <h3>Individual Subject</h3>
+              <div class="price-row">
+                <span class="price-main">₹799</span>
+                <span class="price-sub">/ single subject</span>
               </div>
-              <div class="single-batch-aside">
-                <div class="schedule-box">
-                  <span class="schedule-label">Weekly Schedule</span>
-                  <strong>5 Days / Week</strong>
-                  <span>Monday to Friday • Evening Live</span>
-                </div>
-                <span class="seats-left seats-urgent">⚡ Limited Batch Size — Few Seats Left</span>
-                <button
-                  type="button"
-                  class="btn btn-primary btn-lg btn-block select-batch-btn"
-                >
-                  Reserve Your Spot →
-                </button>
+              <p class="batch-time">Choose Physics, Chemistry, Maths, or Biology</p>
+            </div>
+            <ul class="batch-features">
+              <li>✓ Full Class 10 syllabus for your chosen 1 subject</li>
+              <li>✓ 5 Days a Week (Mon – Fri) • 100% Live &amp; Interactive</li>
+              <li>✓ Answer-writing, step-marking &amp; weekly board tests</li>
+              <li>✓ Handwritten notes &amp; formula sheets included</li>
+            </ul>
+            <div class="batch-footer">
+              <span class="seats-left">🔥 Limited Batch Size</span>
+              <button
+                type="button"
+                class="btn btn-outline btn-lg btn-block select-plan-btn"
+                data-plan="individual"
+              >
+                Choose Individual Subject (₹799) →
+              </button>
+            </div>
+          </article>
+
+          <article class="batch-card batch-popular plan-card">
+            <div class="popular-ribbon">Best Value • Save ₹1,197</div>
+            <div class="batch-top">
+              <span class="batch-tag tag-gold">All 4 Subjects • 5 Days/Week</span>
+              <h3>Whole 4-Subject Combo</h3>
+              <div class="price-row">
+                <span class="price-main">₹1,999</span>
+                <span class="price-strike">₹3,196</span>
+                <span class="price-sub">/ complete combo</span>
               </div>
+              <p class="batch-time">Physics + Chemistry + Maths + Biology (Mon – Fri)</p>
+            </div>
+            <ul class="batch-features">
+              <li>✓ Complete Class 10 Physics, Chemistry, Maths &amp; Biology</li>
+              <li>✓ 5 Days a Week (Mon – Fri) • 100% Live &amp; Interactive</li>
+              <li>✓ Dedicated Answer-Writing, Step-Marking &amp; Time Management</li>
+              <li>✓ Weekly Board 2027 Practice Tests, NCERT &amp; PYQ Drills</li>
+              <li>✓ Handwritten Notes &amp; Formula Sheets for all 4 subjects</li>
+            </ul>
+            <div class="batch-footer">
+              <span class="seats-left seats-urgent">⚡ Most Popular — Few Seats Left</span>
+              <button
+                type="button"
+                class="btn btn-primary btn-lg btn-block select-plan-btn"
+                data-plan="combo"
+              >
+                Enroll in Whole Combo (₹1,999) →
+              </button>
             </div>
           </article>
         </div>
@@ -380,7 +407,7 @@
             <span class="section-kicker">LIMITED BATCH! SPARK YOUR LEARNING</span>
             <h2 class="section-title" style="text-align:left;">Enroll Today or Book a Free Demo Class</h2>
             <p class="enroll-sub">
-              One unified 5-days-a-week batch covering Physics, Chemistry, Maths &amp; Biology. Submitting sends your details directly to our WhatsApp.
+              Pick either the <strong>Whole 4-Subject Combo (₹1,999)</strong> or an <strong>Individual Subject (₹799)</strong>. Submitting sends your selection directly to our WhatsApp.
             </p>
 
             <div class="contact-cards">
@@ -443,14 +470,27 @@
               </div>
 
               <div class="form-group">
-                <span class="field-label">Batch Schedule</span>
-                <div class="batch-fixed-pill">
-                  <span>📅 5 Days a Week (Mon – Fri) • 100% Live</span>
+                <span class="field-label">Select Plan</span>
+                <div class="plan-toggle-grid" role="radiogroup" aria-label="Course Plan">
+                  <label class="plan-option-pill">
+                    <input type="radio" name="planType" value="combo" checked />
+                    <span class="plan-option-box">
+                      <strong>Whole Combo (All 4)</strong>
+                      <small>₹1,999 • Best Value</small>
+                    </span>
+                  </label>
+                  <label class="plan-option-pill">
+                    <input type="radio" name="planType" value="individual" />
+                    <span class="plan-option-box">
+                      <strong>Individual Subject</strong>
+                      <small>₹799 • Any 1 Subject</small>
+                    </span>
+                  </label>
                 </div>
               </div>
 
-              <div class="form-group">
-                <span class="field-label">Subjects Included (All 4 Subjects)</span>
+              <div class="form-group" id="comboSubjectsBox">
+                <span class="field-label">Included in Whole Combo (₹1,999)</span>
                 <div class="included-subjects-grid" aria-label="Included subjects: Physics, Chemistry, Maths, Biology">
                   <span class="included-pill">✓ Physics</span>
                   <span class="included-pill">✓ Chemistry</span>
@@ -459,10 +499,38 @@
                 </div>
               </div>
 
+              <div class="form-group" id="individualSubjectBox" hidden>
+                <span class="field-label">Choose Your 1 Subject (₹799)</span>
+                <div class="checkbox-grid" role="radiogroup" aria-label="Individual Subject">
+                  <label class="check-pill">
+                    <input type="radio" name="singleSubject" value="Physics" checked />
+                    <span>Physics</span>
+                  </label>
+                  <label class="check-pill">
+                    <input type="radio" name="singleSubject" value="Chemistry" />
+                    <span>Chemistry</span>
+                  </label>
+                  <label class="check-pill">
+                    <input type="radio" name="singleSubject" value="Maths" />
+                    <span>Maths</span>
+                  </label>
+                  <label class="check-pill">
+                    <input type="radio" name="singleSubject" value="Biology" />
+                    <span>Biology</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="batch-fixed-pill">
+                  <span>📅 Batch Schedule: 5 Days a Week (Mon – Fri) • 100% Live</span>
+                </div>
+              </div>
+
               <p class="form-error" id="formError" role="alert" hidden></p>
 
-              <button type="submit" class="btn btn-primary btn-lg btn-block">
-                Continue to WhatsApp (+91 93175 65456) →
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="enrollSubmitBtn">
+                Continue to WhatsApp — Whole Combo (₹1,999) →
               </button>
             </form>
 
@@ -475,7 +543,7 @@
                   Open WhatsApp (+91 93175 65456)
                 </a>
                 <button type="button" class="btn btn-outline btn-block" id="resetFormBtn">
-                  Submit Another Inquiry
+                  Change Plan / Submit Another
                 </button>
               </div>
             </div>
@@ -560,7 +628,7 @@
         <strong>Quick Links</strong>
         <a href="#subjects">Subjects (PCMB)</a>
         <a href="#why-btech">Why B.Tech Tutors</a>
-        <a href="#batches">Batch 2027</a>
+        <a href="#batches">Pricing</a>
         <a href="#enroll">Book Free Demo</a>
       </div>
       <div class="footer-contact">
@@ -576,6 +644,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
