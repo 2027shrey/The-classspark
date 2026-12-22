@@ -8,4 +8,4 @@
 - Unified 5-days-a-week (Mon–Fri) live batch — live-only, no session recordings
 - Flexible pricing: **₹799/subject** for 1 or 2 subjects, auto-upgrading to **Whole 4-Subject Combo (₹1,999)** when exceeding ₹1,999
 - Interactive syllabus explorer (Physics, Chemistry, Maths, Biology)
-- Direct WhatsApp demo booking & inquiry redirect (`+91 93175 65456`)
+- Direct WhatsApp demo booking & inquiry redirect

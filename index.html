@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <!-- Subtle Blueprint / Formula Background Layer -->
@@ -415,17 +415,14 @@
 
             <div class="contact-cards">
               <div class="contact-card">
-                <div class="contact-icon" aria-hidden="true">📞</div>
+                <div class="contact-icon" aria-hidden="true">💬</div>
                 <div>
-                  <span class="contact-label">Call / WhatsApp us at</span>
-                  <strong class="contact-value" id="displayPhone">+91 93175 65456</strong>
+                  <span class="contact-label">Direct Mentor Support</span>
+                  <strong class="contact-value">Connect on WhatsApp</strong>
                   <div class="contact-actions-row">
-                    <a href="https://wa.me/919317565456" target="_blank" rel="noopener" class="contact-pill-link wa" id="whatsappQuickLink">
+                    <button type="button" class="contact-pill-link wa" id="whatsappQuickLink">
                       💬 Chat on WhatsApp
-                    </a>
-                    <a href="tel:+919317565456" class="contact-pill-link" id="callQuickLink">
-                      📱 Call Now
-                    </a>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -545,7 +542,7 @@
               <p id="successSummary"></p>
               <div class="success-actions">
                 <a href="#" id="whatsappDirectBtn" target="_blank" rel="noopener" class="btn btn-primary btn-block">
-                  Open WhatsApp (+91 93175 65456)
+                  Open WhatsApp
                 </a>
                 <button type="button" class="btn btn-outline btn-block" id="resetFormBtn">
                   Change Plan / Submit Another
@@ -638,7 +635,7 @@
       </div>
       <div class="footer-contact">
         <strong>Connect With Us</strong>
-        <p>Call / WhatsApp: <a href="https://wa.me/919317565456" target="_blank" rel="noopener" id="footerPhone">+91 93175 65456</a></p>
+        <p>WhatsApp: <button type="button" class="footer-wa-btn" id="footerPhone">Chat with Our Mentors</button></p>
         <p>100% Online • Live &amp; Interactive (5 Days/Week)</p>
         <p class="footer-note">45-Day Crash Course • Starts 1st January!</p>
       </div>
@@ -649,6 +646,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>

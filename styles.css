@@ -1888,3 +1888,15 @@ select:focus {
   font-size: 0.82rem;
   font-weight: 600;
 }
+
+.footer-wa-btn {
+  color: var(--spark-sky);
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-wa-btn:hover {
+  color: #ffffff;
+}

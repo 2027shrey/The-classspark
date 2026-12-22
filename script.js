@@ -4,7 +4,6 @@
  */
 
 const SITE_CONFIG = {
-  phoneDisplay: '+91 93175 65456',
   whatsappDigits: '919317565456' // Country code + 10-digit number (no '+' or spaces)
 };
 
@@ -148,28 +147,19 @@ function buildWhatsAppUrl(text) {
 }
 
 function applySiteConfig() {
-  const phoneTargets = ['displayPhone', 'footerPhone'];
-  phoneTargets.forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = SITE_CONFIG.phoneDisplay;
-  });
-
   const waDefaultUrl = buildWhatsAppUrl(
-    'Hi The ClassSpark! I want to know more about the Class 10 Board Exams 2027 online batches.'
+    'Hi The ClassSpark! I want to know more about the CBSE Class 10 45-Day Crash Course starting 1st January.'
   );
 
+  const openDefaultWa = () => {
+    window.open(waDefaultUrl, '_blank', 'noopener');
+  };
+
   const waLink = document.getElementById('whatsappQuickLink');
-  if (waLink) waLink.href = waDefaultUrl;
+  if (waLink) waLink.addEventListener('click', openDefaultWa);
 
   const footerPhone = document.getElementById('footerPhone');
-  if (footerPhone && footerPhone.tagName === 'A') {
-    footerPhone.href = waDefaultUrl;
-  }
-
-  const callLink = document.getElementById('callQuickLink');
-  if (callLink) {
-    callLink.href = `tel:+${SITE_CONFIG.whatsappDigits}`;
-  }
+  if (footerPhone) footerPhone.addEventListener('click', openDefaultWa);
 }
 
 function initNavigation() {
